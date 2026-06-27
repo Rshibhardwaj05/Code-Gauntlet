@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>My Submissions</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+    <div class="navbar">
+
+        <h2 class="nav-logo">CODE GAUNTLET</h2>
+
+        <div>
+            <a href="/dashboard">Dashboard</a>
+            <a href="/challenges">Challenges</a>
+            <a href="/leaderboard">Leaderboard</a>
+            <a href="/submissions">Submissions</a>
+            <a href="/logout">Logout</a>
+        </div>
+
+    </div>
+
+    <div class="problem-page">
+
+        <h1>My Submissions</h1>
+
+        {% for submission in submissions %}
+
+        <a href="/submission/{{ submission[0] }}" 
+        class="problem-link">
+
+            <div class="problem-row">
+
+                <div>
+                    {{ submission[1] }}
+                </div>
+
+                <div
+                    class="
+                    {% if submission[2] == 'Accepted' %}
+                    status-accepted
+                    {% elif submission[2] == 'Wrong Answer' %}
+                    status-wrong
+                    {% elif submission[2] == 'Runtime Error' %}
+                    status-runtime
+                    {% else %}
+                    status-pending
+                    {% endif %}
+                    ">
+                       {{ submission[2] }}
+                </div>
+
+                <div>
+                    {{ submission[3] }}
+                </div>
+
+            </div>
+
+        </a>
+            {% endfor %}
+
+    </div>
+
+</body>
+</html>

@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Submitted Code</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+    <div class="navbar">
+
+        <h2 class="nav-logo">CODE GAUNTLET</h2>
+
+        <div>
+            <a href="/submissions">Back</a>
+            <a href="/logout">Logout</a>
+        </div>
+
+    </div>
+
+    <div class="problem-page">
+
+        <h1>{{ submission[1] }}</h1>
+
+        <h3>Status: {{ submission[3] }}</h3>
+
+        <h3>Submitted At: {{ submission[4] }}</h3>
+
+        <h2>Your Code</h2>
+
+        <textarea
+            class="code-editor"
+            readonly>{{ submission[2] }}</textarea>
+
+    </div>
+
+
+
+</body>
+</html>

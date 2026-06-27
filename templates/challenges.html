@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Challenges</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+    <div class="navbar">
+        <h2 class="nav-logo">CODE GAUNTLET</h2>
+        <div>
+            <a href="/dashboard">Dashboard</a>
+            <a href="/challenges" class="active-nav">Challenges</a>
+            <a href="/submissions">Submissions</a>
+            <a href="/leaderboard">Leaderboard</a>
+            <a href="/logout">Logout</a>
+        </div>
+    </div>
+
+    <div class="problem-list">
+
+        <div class="challenges-header">
+            <h1>Problem Set</h1>
+            <p>{{ solved_in_view }} / {{ problems|length }} solved in this view</p>
+        </div>
+
+        <div class="filter-bar">
+            <span class="filter-label">Difficulty:</span>
+            <a href="/challenges?topic={{ active_topic }}"
+               class="filter-btn {% if active_difficulty == 'All' %}active-filter{% endif %}">
+                All
+            </a>
+            {% for difficulty in difficulties %}
+            <a href="/challenges?difficulty={{ difficulty }}&topic={{ active_topic }}"
+               class="filter-btn difficulty-{{ difficulty|lower }} {% if active_difficulty == difficulty %}active-filter{% endif %}">
+                {{ difficulty }}
+            </a>
+            {% endfor %}
+        </div>
+
+        <div class="filter-bar">
+            <span class="filter-label">Topic:</span>
+            <a href="/challenges?difficulty={{ active_difficulty }}"
+               class="filter-btn {% if active_topic == 'All' %}active-filter{% endif %}">
+                All
+            </a>
+            {% for topic in topics %}
+            <a href="/challenges?difficulty={{ active_difficulty }}&topic={{ topic }}"
+               class="filter-btn {% if active_topic == topic %}active-filter{% endif %}">
+                {{ topic }}
+            </a>
+            {% endfor %}
+        </div>
+
+        {% for problem in problems %}
+        <a href="/problem/{{ problem.id }}" class="problem-link">
+            <div class="problem-row {% if problem.solved %}problem-solved{% elif problem.attempted %}problem-attempted{% endif %}">
+
+                <div class="problem-main">
+                    <span class="problem-number">#{{ problem.id }}</span>
+                    <span class="problem-title">{{ problem.title }}</span>
+                    <span class="topic-tag">{{ problem.topic }}</span>
+                </div>
+
+                <div class="problem-meta">
+                    {% if problem.solved %}
+                    <span class="solved-badge">✓ Solved</span>
+                    {% elif problem.attempted %}
+                    <span class="attempted-badge">Attempted</span>
+                    {% endif %}
+                    <span class="problem-difficulty difficulty-{{ problem.difficulty|lower }}">
+                        {{ problem.difficulty }}
+                    </span>
+                </div>
+
+            </div>
+        </a>
+        {% endfor %}
+
+        {% if problems|length == 0 %}
+        <div class="activity-card">
+            <p>No problems match these filters.</p>
+        </div>
+        {% endif %}
+
+    </div>
+
+</body>
+</html>

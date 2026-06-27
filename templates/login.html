@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Login</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <h1 class="logo">CODE GAUNTLET</h1>
+
+<div class="form-container">
+    <h2>Enter the Gauntlet</h2>
+    <p class="subtitle">Sharpen your skills. Conquer challenges.</p>
+
+    <form method="POST">
+        <input type="email" name="email" placeholder="Email" required>
+
+        <input type="password" name="password" placeholder="Password" required>
+
+        <button type="submit">Login</button>
+    </form>
+
+    <p>Don't have an account? <a href="/register">Register</a></p>
+</div>
+
+<div class="bg-code">
+        <span>while(true){code();}</span>
+        <span>print("Hello World")</span>
+        <span>O(log n)</span>
+        <span>SELECT * FROM users;</span>
+    </div>
+
+</body>
+</html>

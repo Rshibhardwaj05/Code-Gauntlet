@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>{{ problem.title }}</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<div class="navbar">
+    <h2 class="nav-logo">CODE GAUNTLET</h2>
+    <div>
+        <a href="{{ url_for('dashboard') }}">Dashboard</a>
+        <a href="{{ url_for('challenges') }}">Challenges</a>
+        <a href="{{ url_for('submissions') }}">Submissions</a>
+        <a href="{{ url_for('leaderboard') }}">Leaderboard</a>
+        <a href="{{ url_for('logout') }}">Logout</a>
+    </div>
+</div>
+
+<div class="problem-page">
+
+    <div class="problem-nav">
+        {% if prev_id %}
+        <a href="/problem/{{ prev_id }}" class="btn btn-small">← Previous</a>
+        {% else %}
+        <span></span>
+        {% endif %}
+
+        <span class="problem-number">Problem #{{ problem.id }}</span>
+
+        {% if next_id %}
+        <a href="/problem/{{ next_id }}" class="btn btn-small">Next →</a>
+        {% else %}
+        <span></span>
+        {% endif %}
+    </div>
+
+    <h1>{{ problem.title }}</h1>
+
+    {% with messages = get_flashed_messages() %}
+        {% if messages %}
+            {% for message in messages %}
+                <div class="success-popup">
+                    {{ message }}
+                </div>
+            {% endfor %}
+        {% endif %}
+    {% endwith %}
+
+    <div class="problem-tags">
+        <span class="problem-difficulty difficulty-{{ problem.difficulty|lower }}">
+            {{ problem.difficulty }}
+        </span>
+        <span class="topic-tag">{{ problem.topic }}</span>
+        {% if solved %}
+        <span class="solved-badge">✓ Solved</span>
+        {% endif %}
+    </div>
+
+    <p>{{ problem.description }}</p>
+
+    <h2>Example</h2>
+
+    <div class="example-box">
+        <p><strong>Input:</strong> {{ problem.example_input }}</p>
+        <p><strong>Output:</strong> {{ problem.example_output }}</p>
+        <p><strong>Explanation:</strong> {{ problem.explanation }}</p>
+    </div>
+
+    <h2>Constraints</h2>
+
+    <div class="example-box">
+        <p>{{ problem.constraints }}</p>
+    </div>
+
+    <form method="POST">
+
+        <h2>Code</h2>
+
+        <textarea
+            class="code-editor"
+            name="code"
+            placeholder="Write your Python code here..."
+        >{{ code }}</textarea>
+
+        <div class="editor-buttons">
+            <button type="submit" name="action" value="run" class="btn">
+                Run Code
+            </button>
+            <button type="submit" name="action" value="submit" class="btn">
+                Submit
+            </button>
+        </div>
+
+    </form>
+
+    <div class="example-box">
+        <h3>Test Results</h3>
+        {% if result %}
+        <pre>{{ result }}</pre>
+        {% else %}
+        <p>Run your code against the sample test case to see output here.</p>
+        {% endif %}
+    </div>
+
+</div>
+
+</body>
+</html>

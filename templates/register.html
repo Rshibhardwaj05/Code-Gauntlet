@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Register</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+    <div class="form-container">
+        <div class="badge">
+            New Challenger
+        </div>
+        <h2>⚔ JOIN THE GAUNTLET ⚔</h2>
+
+        <p class="subtitle">
+            Create your account and begin your journey.
+        </p>
+
+        <form method="POST">
+
+            <input type="text" name="username" placeholder="Username" required>
+
+            <input type="email" name="email" placeholder="Email" required>
+
+            <input type="password" name="password" placeholder="Password" required>
+
+            <input 
+
+                type="password" 
+                name="confirm_password" 
+                placeholder="Confirm Password"
+                required
+            >
+            <button type="submit">Begin Your Journey</button>
+        </form>
+
+        <p>Already have an account? <a href="/login">Login</a></p>
+    </div>
+
+</body>
+</html>

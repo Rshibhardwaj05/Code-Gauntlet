@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Code Gauntlet Dashboard</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+    <div class="bg-code">
+        <span>def binary_search(arr,x):</span>
+        <span>git commit -m "feature"</span>
+        <span>O(log n)</span>
+        <span>SELECT * FROM users;</span>
+    </div>
+
+    <div class="navbar">
+        <h2 class="nav-logo">CODE GAUNTLET</h2>
+        <div>
+            <a href="/dashboard" class="active-nav">Dashboard</a>
+            <a href="/submissions">Submissions</a>
+            <a href="/challenges">Challenges</a>
+            <a href="/leaderboard">Leaderboard</a>
+            <a href="/logout">Logout</a>
+        </div>
+    </div>
+
+    <div class="dashboard">
+
+        <h1>Welcome Back, {{ username }}</h1>
+
+        <div class="dashboard-cards">
+
+            <div class="card">
+                <h2>Problems Solved</h2>
+                <p>{{ problems_solved }} / {{ total_problems }}</p>
+            </div>
+
+            <div class="card">
+                <h2>Accuracy</h2>
+                <p>{{ accuracy }}%</p>
+            </div>
+
+            <div class="card">
+                <h2>Accepted</h2>
+                <p>{{ accepted_submissions }}</p>
+            </div>
+
+            <div class="card">
+                <h2>Submissions</h2>
+                <p>{{ total_submissions }}</p>
+            </div>
+
+        </div>
+
+        <div class="action-section">
+            <a href="/challenges" class="btn">Start Challenge</a>
+        </div>
+
+        <div class="activity-card">
+            <h2>Recent Activity</h2>
+
+            {% if recent_activity %}
+                {% for item in recent_activity %}
+                <a href="/submission/{{ item[0] }}" class="activity-row problem-link">
+                    <div class="problem-row">
+                        <div>{{ item[1] }}</div>
+                        <div class="
+                            {% if item[2] == 'Accepted' %}
+                            status-accepted
+                            {% elif item[2] == 'Wrong Answer' %}
+                            status-wrong
+                            {% elif item[2] == 'Runtime Error' %}
+                            status-runtime
+                            {% else %}
+                            status-pending
+                            {% endif %}
+                        ">
+                            {{ item[2] }}
+                        </div>
+                        <div>{{ item[3] }}</div>
+                    </div>
+                </a>
+                {% endfor %}
+            {% else %}
+                <p>No submissions yet. <a href="/challenges">Pick a problem</a> to get started.</p>
+            {% endif %}
+        </div>
+
+    </div>
+
+</body>
+</html>

@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Leaderboard</title>
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+<div class="navbar">
+
+    <h2 class="nav-logo">CODE GAUNTLET</h2>
+
+    <div>
+        <a href="/dashboard">Dashboard</a>
+        <a href="/challenges">Challenges</a>
+        <a href="/leaderboard"
+           class="active-nav">Leaderboard</a>
+        <a href="/logout">Logout</a>
+    </div>
+
+</div>
+
+<div class="problem-page">
+
+    <h1>Leaderboard</h1>
+
+    {% for user in leaderboard %}
+
+    <div class="problem-row">
+        <div>
+
+            {% if loop.index == 1 %}
+                🥇
+            {% elif loop.index == 2 %}
+                🥈
+            {% elif loop.index == 3 %}
+                🥉
+            {% else %}
+                #{{ loop.index }}
+            {% endif %}
+
+            &nbsp;&nbsp;
+
+            {{ user[0] }}
+
+        </div>
+
+        <div class="leaderboard-score">
+            {{ user[1] }} Solved
+        </div>
+
+    </div>
+
+    {% endfor %}
+
+</div>
+
+</body>
+</html>
